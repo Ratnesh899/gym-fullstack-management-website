@@ -8,6 +8,41 @@
       "when": 1781794098054,
       "tag": "0000_dry_mysterio",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1781819135697,
+      "tag": "0001_add_users_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1781821253112,
+      "tag": "0002_redundant_lady_vermin",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1781822699570,
+      "tag": "0003_cuddly_human_robot",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1781825841403,
+      "tag": "0004_ancient_skullbuster",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1781842741139,
+      "tag": "0005_gifted_beyonder",
+      "breakpoints": true
     }
   ]
 }

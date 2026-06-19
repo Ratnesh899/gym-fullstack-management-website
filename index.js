@@ -4,23 +4,51 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
+const cookieParser = require("cookie-parser");
 const logger = require("./utils/logger");
+
+// --- Gate: AI API key required ---
+if (!process.env.GROQ_API_KEY && !process.env.GEMINI_API_KEY) {
+  logger.error("Missing AI API key: set GROQ_API_KEY or GEMINI_API_KEY in .env");
+  process.exit(1);
+}
+if (process.env.GROQ_API_KEY) logger.info("GROQ_API_KEY detected — AI features enabled (Groq)");
+else if (process.env.GEMINI_API_KEY) logger.info("GEMINI_API_KEY detected — AI features enabled (Gemini)");
 
 const app = express();
 
 const PORT = 8000;
 
+const authRouter = require("./routes/auth.routes");
 const memberRouter = require("./routes/member.routes");
 const membershipPlanRouter = require("./routes/membershipPlan.routes");
 const trainerRouter = require("./routes/trainer.routes");
 const classRouter = require("./routes/class.routes");
 const attendanceRouter = require("./routes/attendance.routes");
 const memberMembershipRouter = require("./routes/memberMembership.routes");
+const paymentRouter = require("./routes/payment.routes");
+const invoiceRouter = require("./routes/invoice.routes");
+const billingRouter = require("./routes/billing.routes");
+const gymRouter = require("./routes/gym.routes");
+const paymentSettingsRouter = require("./routes/paymentSettings.routes");
+const exerciseRouter = require("./routes/exercise.routes");
+const couponRouter = require("./routes/coupon.routes");
+const notificationRouter = require("./routes/notification.routes");
+const classBookingRouter = require("./routes/classBooking.routes");
+const auditLogRouter = require("./routes/auditLog.routes");
+const aiRouter = require("./routes/ai.routes");
+const marketRouter = require("./routes/market.routes");
 
-app.use(helmet());
-app.use(cors());
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+app.use(
+  cors({
+    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+    credentials: true,
+  })
+);
 app.use(morgan("dev"));
 app.use(express.json());
+app.use(cookieParser());
 
 app.get("/", (req, res) => {
   res.json({ message: "Gym Management API", version: "1.0.0" });
@@ -38,12 +66,25 @@ app.get("/health", async (req, res) => {
   }
 });
 
+app.use("/auth", authRouter);
 app.use("/members/:memberId/memberships", memberMembershipRouter);
 app.use("/members", memberRouter);
 app.use("/membership-plans", membershipPlanRouter);
 app.use("/trainers", trainerRouter);
 app.use("/classes", classRouter);
 app.use("/attendance", attendanceRouter);
+app.use("/payments", paymentRouter);
+app.use("/invoices", invoiceRouter);
+app.use("/billing", billingRouter);
+app.use("/gyms", gymRouter);
+app.use("/payment-settings", paymentSettingsRouter);
+app.use("/exercises", exerciseRouter);
+app.use("/coupons", couponRouter);
+app.use("/notifications", notificationRouter);
+app.use("/class-bookings", classBookingRouter);
+app.use("/audit-logs", auditLogRouter);
+app.use("/ai", aiRouter);
+app.use("/market", marketRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: `Route ${req.method} ${req.path} not found` });
@@ -81,6 +122,9 @@ app.use((err, req, res, next) => {
 
 const server = app.listen(PORT, () => {
   logger.info(`Gym Management API is running on port ${PORT}`);
+  const { initSocket } = require("./utils/socket");
+  initSocket(server);
+  logger.info("Socket.io initialized");
 });
 
 process.on("SIGTERM", gracefulShutdown);

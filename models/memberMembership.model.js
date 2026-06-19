@@ -1,9 +1,11 @@
-const { pgTable, uuid, timestamp, varchar } = require("drizzle-orm/pg-core");
+const { pgTable, uuid, timestamp, varchar, foreignKey } = require("drizzle-orm/pg-core");
 const { membersTable } = require("./member.model");
 const { membershipPlansTable } = require("./membershipPlan.model");
+const { gymsTable } = require("./gym.model");
 
 const memberMembershipsTable = pgTable("member_memberships", {
   id: uuid("id").primaryKey().defaultRandom(),
+  gymId: uuid("gym_id").references(() => gymsTable.id, { onDelete: "cascade" }),
   memberId: uuid("member_id")
     .references(() => membersTable.id, { onDelete: "cascade" })
     .notNull(),

@@ -1,0 +1,22 @@
+export { default as api } from "./axios";
+
+export * from "./authApi";
+export * from "./memberApi";
+export * from "./trainerApi";
+export * from "./planApi";
+export * from "./classApi";
+export * from "./attendanceApi";
+export * from "./membershipApi";
+export * from "./membershipPlanApi";
+export * from "./memberMembershipApi";
+export * from "./paymentApi";
+export * from "./paymentGatewayApi";
+export * from "./invoiceApi";
+export * from "./billingApi";
+export * from "./dashboardApi";
+export * from "./gymApi";
+export * from "./paymentSettingsApi";
+export * from "./exerciseApi";
+export * from "./couponApi";
+export * from "./notificationApi";
+export * from "./classBookingApi";
